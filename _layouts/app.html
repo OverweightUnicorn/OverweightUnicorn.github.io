@@ -1,0 +1,14 @@
+---
+layout: default
+---
+{% assign app = site.data.apps[page.app] %}
+<h1>{{ app.name }}</h1>
+<p>{{ app.tagline }}</p>
+<p>
+  {{ app.kind }} · {{ app.status }}
+  {% if app.store_url != "" %} · <a href="{{ app.store_url }}">Get it</a>{% endif %}
+  {% if app.source_url != "" %} · <a href="{{ app.source_url }}">Source</a>{% endif %}
+  {% if app.privacy %} · <a href="{{ '/' | append: page.app | append: '/privacy-policy/' | relative_url }}">Privacy policy</a>{% endif %}
+</p>
+
+{{ content }}

@@ -1,0 +1,57 @@
+---
+layout: default
+---
+{% assign app = site.data.apps[page.app] %}
+{% assign p = app.privacy %}
+<p><a href="{{ '/' | append: page.app | append: '/' | relative_url }}">{{ app.name }}</a></p>
+<h1>Privacy policy</h1>
+<p>Effective {{ p.effective | date: '%B %-d, %Y' }}</p>
+
+<p>{{ p.summary }}</p>
+
+<h2>Data we collect</h2>
+{% if p.collects_data %}
+  <p>See the sections below for exactly what is collected and why.</p>
+{% else %}
+  <p>None. {{ app.name }} does not collect, transmit, sell or share personal or sensitive user data, and we never see your browsing activity.</p>
+{% endif %}
+
+{% if p.stored %}
+<h2>Data stored on your device</h2>
+<ul>
+  {% for s in p.stored %}<li><strong>{{ s.what }}.</strong> Stored in {{ s.where }}</li>{% endfor %}
+</ul>
+<p>Uninstalling {{ app.name }} removes this data.</p>
+{% endif %}
+
+{% if p.permissions %}
+<h2>Permissions and why they are needed</h2>
+<table>
+  <thead><tr><th scope="col">Permission</th><th scope="col">Why</th></tr></thead>
+  <tbody>
+    {% for perm in p.permissions %}<tr><td><code>{{ perm.name }}</code></td><td>{{ perm.why }}</td></tr>{% endfor %}
+  </tbody>
+</table>
+{% endif %}
+
+{% if p.network %}
+<h2>Network, analytics and third parties</h2>
+<p>{{ p.network }}</p>
+{% endif %}
+
+{{ content }}
+
+{% if app.kind contains 'Chrome' %}
+<h2>Limited use</h2>
+<p>The use of information received by {{ app.name }} adheres to the Chrome Web Store User Data Policy, including the Limited Use requirements. Data is used only to provide the features described on this page.</p>
+{% endif %}
+
+<h2>Children</h2>
+<p>{{ app.name }} is not directed at children under 13 and does not knowingly collect information from anyone.</p>
+
+<h2>Changes</h2>
+<p>If this policy changes, the new version will be posted here with a new effective date.</p>
+
+<h2>Contact</h2>
+<p>Questions about this policy:</p>
+{% include contact.html %}

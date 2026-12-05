@@ -1,0 +1,49 @@
+# One entry per extension / app / mod. The key is the URL slug, so
+# `declutter-for-twitch` lives at /declutter-for-twitch/ and its policy at
+# /declutter-for-twitch/privacy-policy/. Each slug also needs a folder with
+# index.md and privacy-policy.md (copy _templates/app).
+
+declutter-for-twitch:
+  name: Declutter for Twitch
+  kind: Chrome extension
+  status: In development        # e.g. Live, In development, Coming soon
+  tagline: Hide the parts of Twitch you never asked for, and mute the homepage carousel.
+  store_url: ""                 # Chrome Web Store listing once published
+  source_url: ""                # public repo, if any
+  privacy:
+    effective: 2026-12-04
+    collects_data: false
+    summary: >-
+      Declutter for Twitch does not collect, sell or share any personal data.
+      It only saves your on/off choices for each toggle.
+    stored:
+      - what: Your toggle settings (which parts of Twitch to hide, and whether to mute the carousel)
+        where: chrome.storage.sync in your browser. If you have Chrome sync turned on, Google syncs it between your signed-in browsers. It never reaches a server run by us.
+    permissions:
+      - name: storage
+        why: Saves your toggle settings so they stay the same between visits.
+      - name: Access to twitch.tv
+        why: The content script runs only on twitch.tv pages to hide the sections you chose. It reads the page layout, not your account, chat or messages.
+    network: The extension makes no network requests of its own and has no analytics, ads or tracking.
+
+schedule-1:
+  name: Schedule 1
+  kind: Mods
+  tagline: A showcase of my mods for Schedule 1
+  store_url: ""                 # Chrome Web Store listing once published
+  source_url: ""                # public repo, if any
+  privacy:
+    effective: 2026-12-04
+    collects_data: false
+    summary: >-
+      Declutter for Twitch does not collect, sell or share any personal data.
+      It only saves your on/off choices for each toggle.
+    stored:
+      - what: Your toggle settings (which parts of Twitch to hide, and whether to mute the carousel)
+        where: chrome.storage.sync in your browser. If you have Chrome sync turned on, Google syncs it between your signed-in browsers. It never reaches a server run by us.
+    permissions:
+      - name: storage
+        why: Saves your toggle settings so they stay the same between visits.
+      - name: Access to twitch.tv
+        why: The content script runs only on twitch.tv pages to hide the sections you chose. It reads the page layout, not your account, chat or messages.
+    network: The extension makes no network requests of its own and has no analytics, ads or tracking.

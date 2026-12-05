@@ -1,0 +1,25 @@
+---
+title: Home
+---
+
+<h1>{{ site.title }}</h1>
+<p>{{ site.tagline }}</p>
+<p>
+  I build small tools that scratch a specific itch: browser extensions that tidy
+  up sites I use every day, phone apps that do one job well, and the occasional
+  game mod. No accounts, no tracking, no clutter. Each project below has its own
+  page with details, support and a privacy policy.
+</p>
+
+<h2>Projects</h2>
+<ul>
+  {% for entry in site.data.apps %} {% assign slug = entry[0] %}{% assign app =
+  entry[1] %}
+  <li>
+    <a href="{{ '/' | append: slug | append: '/' | relative_url }}"
+      >{{ app.name }}</a
+    >
+    ({{ app.kind }}): {{ app.tagline }}
+  </li>
+  {% endfor %}
+</ul>

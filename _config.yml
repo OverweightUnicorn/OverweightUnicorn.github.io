@@ -1,0 +1,35 @@
+title: Unicorns Can Mod
+tagline: Small browser extensions, apps and mods that fix the little things.
+description: >-
+  Unicorns Can Mod builds small, privacy-respecting browser extensions, apps
+  and mods. Each project has its own page, support info and privacy policy.
+url: "https://overweightunicorn.github.io"
+baseurl: ""
+author: Overweight Unicorn
+lang: en
+
+# Where people can reach you. Shown on every app page and privacy policy.
+# Chrome Web Store needs a working contact method; add an email here if you
+# want one shown (e.g. support@yourdomain).
+contact:
+  issues_url: "https://github.com/OverweightUnicorn/OverweightUnicorn.github.io/issues"
+  email: ""
+
+permalink: pretty
+markdown: kramdown
+
+plugins:
+  - jekyll-seo-tag
+  - jekyll-sitemap
+
+defaults:
+  - scope: { path: "" }
+    values: { layout: default }
+
+exclude:
+  - README.md
+  - LICENSE
+  - Gemfile
+  - Gemfile.lock
+  - vendor
+  - .bundle

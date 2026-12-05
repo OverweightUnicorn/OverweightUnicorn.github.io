@@ -1,0 +1,16 @@
+/* Barebones base styles. Build on this however you like. */
+:root {
+  color-scheme: light dark;
+  font-family: system-ui, sans-serif;
+  line-height: 1.6;
+}
+body {
+  max-width: 42rem;
+  margin: 0 auto;
+  padding: 1rem 1.25rem 3rem;
+}
+header, footer { padding-block: 1rem; }
+footer { margin-top: 3rem; font-size: 0.9em; opacity: 0.75; }
+img { max-width: 100%; height: auto; }
+table { width: 100%; border-collapse: collapse; }
+th, td { text-align: left; vertical-align: top; padding: 0.4rem; border-bottom: 1px solid color-mix(in srgb, currentColor 20%, transparent); }

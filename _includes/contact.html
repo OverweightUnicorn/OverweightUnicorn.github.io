@@ -1,0 +1,4 @@
+<ul>
+  {% if site.contact.email != "" %}<li>Email: <a href="mailto:{{ site.contact.email }}">{{ site.contact.email }}</a></li>{% endif %}
+  {% if site.contact.issues_url != "" %}<li>Open an issue: <a href="{{ site.contact.issues_url }}">{{ site.contact.issues_url }}</a></li>{% endif %}
+</ul>
